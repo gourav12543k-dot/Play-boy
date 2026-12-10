@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2244518656166775');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2244518656166775&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Boy - Official Telegram Channel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js for Interactive 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Telegram & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top center, #0f172a 0%, #050811 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* 3D Glassmorphism Card Container */
+        .card-3d {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.75),
+                0 0 35px rgba(14, 165, 233, 0.15),
+                inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+        }
+        /* 3D Emblem Ring */
+        .emblem-3d {
+            background: linear-gradient(145deg, #1e293b, #090d16);
+            box-shadow: 
+                0 12px 24px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(34, 158, 217, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.15);
+            border: 3px solid #229ED9;
+        }
+        /* Tactile 3D Telegram Button */
+        .btn-telegram-3d {
+            background: linear-gradient(180deg, #38bdf8 0%, #229ED9 50%, #0284c7 100%);
+            box-shadow: 
+                0 6px 0 #0369a1,
+                0 15px 30px rgba(34, 158, 217, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            transition: all 0.12s ease;
+        }
+        .btn-telegram-3d:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 8px 0 #0369a1,
+                0 20px 35px rgba(34, 158, 217, 0.6),
+                inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+        .btn-telegram-3d:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 2px 0 #0369a1,
+                0 6px 15px rgba(34, 158, 217, 0.4);
+        }
+        /* 3D Step Sub-cards */
+        .step-card-3d {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.85));
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .step-card-3d:hover {
+            transform: translateY(-3px);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+        /* Canvas Background */
+        #bg-3d-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center items-center px-4 py-8 relative selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Interactive 3D Three.js Background Canvas -->
+    <canvas id="bg-3d-canvas"></canvas>
+
+    <!-- Main Content Wrapper -->
+    <div class="relative z-10 w-full max-w-xl mx-auto flex flex-col items-center">
+        
+        <!-- Top Header Divider: WELCOME TO -->
+        <div class="flex items-center justify-center gap-4 w-full max-w-xs mb-5">
+            <div class="h-[1px] flex-grow bg-gradient-to-r from-transparent to-sky-400/50"></div>
+            <span class="text-xs font-bold tracking-[0.22em] text-sky-300/90 uppercase">WELCOME TO</span>
+            <div class="h-[1px] flex-grow bg-gradient-to-l from-transparent to-sky-400/50"></div>
+        </div>
+
+        <!-- Main 3D Card Container -->
+        <main id="tilt-card" class="card-3d w-full rounded-[2rem] p-6 sm:p-10 text-center">
+            
+            <!-- Circular 3D Logo Badge (PB) -->
+            <div class="mb-5 flex justify-center">
+                <div class="emblem-3d w-24 h-24 rounded-full flex items-center justify-center p-1.5 relative">
+                    <div class="w-full h-full rounded-full border border-sky-400/30 flex flex-col items-center justify-center bg-gradient-to-b from-slate-800 to-slate-950">
+                        <span class="font-heading font-extrabold text-3xl tracking-tight bg-gradient-to-b from-white via-sky-200 to-sky-400 bg-clip-text text-transparent drop-shadow">
+                            PB
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Title -->
+            <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3 drop-shadow-md">
+                Play Boy
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-6">
+                Your official community is ready. Join our exclusive Telegram channel directly using the button below.
+            </p>
+
+            <!-- Status Pill Badge -->
+            <div class="inline-flex items-center gap-2 bg-sky-950/80 border border-sky-400/30 px-4 py-1.5 rounded-full mb-7 shadow-inner">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#229ED9]"></span>
+                </span>
+                <span class="text-[11px] sm:text-xs font-bold tracking-[0.14em] text-sky-300 uppercase">
+                    TELEGRAM CHANNEL ACTIVE
+                </span>
+            </div>
+
+            <!-- Primary 3D Join Telegram Button -->
+            <div class="mb-3">
+                <a href="https://t.me/+VOKIHBuN0Tc1YWY9" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="btn-telegram-3d w-full py-4 px-6 rounded-2xl inline-flex items-center justify-center gap-3 text-white font-bold text-lg sm:text-xl tracking-wide">
+                    <i class="fa-brands fa-telegram text-2xl sm:text-[26px]"></i>
+                    <span>Join Telegram</span>
+                </a>
+            </div>
+
+            <!-- Sub-button Caption -->
+            <p class="text-xs text-slate-400 mb-8">
+                Official Telegram invite • Instant direct access
+            </p>
+
+            <!-- Divider -->
+            <div class="h-[1px] w-full bg-gradient-to-r from-transparent via-slate-700/70 to-transparent mb-6"></div>
+
+            <!-- Section Heading: How to join -->
+            <h2 class="font-heading text-base sm:text-lg font-bold text-slate-100 mb-4">
+                How to join
+            </h2>
+
+            <!-- 3-Step Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                <!-- Step 1 -->
+                <div class="step-card-3d rounded-2xl p-4 flex flex-col items-center justify-center">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-b from-sky-400 to-[#229ED9] text-white font-bold text-sm flex items-center justify-center shadow-md mb-2.5">
+                        1
+                    </div>
+                    <p class="text-xs sm:text-[13px] font-medium text-slate-300">
+                        Tap Join Telegram
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card-3d rounded-2xl p-4 flex flex-col items-center justify-center">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-b from-sky-400 to-[#229ED9] text-white font-bold text-sm flex items-center justify-center shadow-md mb-2.5">
+                        2
+                    </div>
+                    <p class="text-xs sm:text-[13px] font-medium text-slate-300">
+                        Open in Telegram App
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card-3d rounded-2xl p-4 flex flex-col items-center justify-center">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-b from-sky-400 to-[#229ED9] text-white font-bold text-sm flex items-center justify-center shadow-md mb-2.5">
+                        3
+                    </div>
+                    <p class="text-xs sm:text-[13px] font-medium text-slate-300">
+                        Tap Join Channel
+                    </p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer Copyright -->
+        <footer class="mt-6 text-center text-xs text-slate-400/80">
+            © 2026 Play Boy. All rights reserved.
+        </footer>
+
+    </div>
+
+    <!-- 3D Scene & Interactive Tilt Script -->
+    <script>
+        // 1. Interactive 3D Card Tilt Effect (Mouse & Touch)
+        const card = document.getElementById('tilt-card');
+        if (card) {
+            document.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 768) return; // Disable tilt on small mobile screens for crisp tap
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+                card.style.transform = `perspective(1000px) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+
+            document.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`;
+            });
+        }
+
+        // 2. Three.js 3D Floating Geometric Shapes & Particles Background
+        window.onload = function () {
+            const canvas = document.getElementById('bg-3d-canvas');
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 22;
+
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Lighting for 3D depth
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+
+            const pointLight1 = new THREE.PointLight(0x38bdf8, 2, 60);
+            pointLight1.position.set(12, 12, 15);
+            scene.add(pointLight1);
+
+            const pointLight2 = new THREE.PointLight(0x0284c7, 2, 60);
+            pointLight2.position.set(-12, -10, 12);
+            scene.add(pointLight2);
+
+            // Create 3D Floating Objects (Icosahedrons & Torus Rings)
+            const shapes = [];
+            const geometries = [
+                new THREE.IcosahedronGeometry(1.4, 0),
+                new THREE.OctahedronGeometry(1.2, 0),
+                new THREE.TorusGeometry(1.1, 0.32, 12, 24)
+            ];
+
+            const materialWire = new THREE.MeshStandardMaterial({
+                color: 0x38bdf8,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.22
+            });
+
+            const materialSolid = new THREE.MeshStandardMaterial({
+                color: 0x0ea5e9,
+                roughness: 0.25,
+                metalness: 0.8,
+                transparent: true,
+                opacity: 0.28
+            });
+
+            for (let i = 0; i < 16; i++) {
+                const geom = geometries[i % geometries.length];
+                const mat = i % 2 === 0 ? materialSolid : materialWire;
+                const mesh = new THREE.Mesh(geom, mat);
+
+                mesh.position.set(
+                    (Math.random() - 0.5) * 34,
+                    (Math.random() - 0.5) * 24,
+                    (Math.random() - 0.5) * 14 - 4
+                );
+
+                mesh.rotation.set(
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI,
+                    0
+                );
+
+                const scale = Math.random() * 0.8 + 0.5;
+                mesh.scale.set(scale, scale, scale);
+
+                shapes.push({
+                    mesh: mesh,
+                    rotSpeedX: (Math.random() - 0.5) * 0.012,
+                    rotSpeedY: (Math.random() - 0.5) * 0.012,
+                    floatOffset: Math.random() * Math.PI * 2
+                });
+
+                scene.add(mesh);
+            }
+
+            // Mouse camera parallax
+            let mouseX = 0;
+            let mouseY = 0;
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth - 0.5) * 2;
+                mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
+            });
+
+            // Handle Window Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            // Animation Loop
+            let clock = new THREE.Clock();
+            function animate() {
+                requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                shapes.forEach((item) => {
+                    item.mesh.rotation.x += item.rotSpeedX;
+                    item.mesh.rotation.y += item.rotSpeedY;
+                    item.mesh.position.y += Math.sin(elapsedTime + item.floatOffset) * 0.006;
+                });
+
+                // Smooth camera movement
+                camera.position.x += (mouseX * 1.5 - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY * 1.5 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+        };
+    </script>
+</body>
+</html>
